@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - name: Clippy (default Metal + Accelerate)
+        run: cargo clippy --all-targets -- -D warnings
+      - name: Test (default Metal + Accelerate)
+        run: cargo test --release
+      - name: Test (portable-gemm)
+        run: cargo test --release --features portable-gemm
+
+  test-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - name: Install OpenBLAS
+        run: sudo apt-get update && sudo apt-get install -y libopenblas-dev
+      - name: Clippy (portable)
+        run: cargo clippy --all-targets -- -D warnings
+      - name: Test (portable)
+        run: cargo test --release
+      - name: Clippy + Test (openblas)
+        run: |
+          cargo clippy --features openblas --all-targets -- -D warnings
+          cargo test --release --features openblas

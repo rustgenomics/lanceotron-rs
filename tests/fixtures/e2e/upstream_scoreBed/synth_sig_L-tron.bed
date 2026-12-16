@@ -1,0 +1,4 @@
+chrom	start	end	overall_peak_score	shape_score	enrichment_score	max_coverage_position	region_id	pvalue_chrom	pvalue_10kb	pvalue_20kb	pvalue_30kb	pvalue_40kb	pvalue_50kb	pvalue_60kb	pvalue_70kb	pvalue_80kb	pvalue_90kb	pvalue_100kb
+chr1	24700	25300	0.9991394	0.990888	1.0	24978	0	-0.0	100.0	100.0	100.0	100.0	100.0	100.0	100.0	100.0	100.0	100.0
+chr1	129700	130300	0.9997812	0.99924856	1.0	129980	1	-0.0	100.0	100.0	100.0	100.0	100.0	100.0	100.0	100.0	100.0	100.0
+chr1	149500	150500	0.06787162	0.032704182	1.0	149839	2	-0.0	100.0	100.0	100.0	100.0	100.0	100.0	100.0	100.0	100.0	100.0

@@ -1,0 +1,44 @@
+[package]
+name = "lanceotron-rs"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.87"
+license = "GPL-3.0-or-later"
+description = "High-performance pure-Rust implementation of LanceOtron chromatin peak calling with Apple Metal GPU and Accelerate AMX backends"
+repository = "https://github.com/koensci/lanceotron-rs"
+documentation = "https://docs.rs/lanceotron-rs"
+readme = "README.md"
+categories = ["science::bioinformatics", "command-line-utilities"]
+keywords = ["bioinformatics", "chip-seq", "atac-seq", "cutandrun", "peak-calling"]
+
+[[bin]]
+name = "lanceotron-rs"
+path = "src/main.rs"
+
+[features]
+default = []
+# Link system OpenBLAS on Linux/non-macOS for peak CPU GEMM throughput
+openblas = []
+# Force pure-Rust portable SGEMM even on macOS (disables Metal GPU and Accelerate)
+portable-gemm = []
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+crc32fast = "1.4"
+flate2 = { version = "1.0", default-features = false, features = ["zlib-ng"] }
+memmap2 = "0.9"
+rayon = "1.10"
+rustc-hash = "2.1"
+statrs = "0.18"
+thiserror = "2.0"
+
+[target.'cfg(target_os = "macos")'.build-dependencies]
+cc = "1.1"
+
+[dev-dependencies]
+tempfile = "3.14"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+opt-level = 3

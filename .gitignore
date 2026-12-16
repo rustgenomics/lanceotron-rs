@@ -1,0 +1,6 @@
+/target
+.DS_Store
+*.swp
+*~
+*_L-tron.bed
+!tests/fixtures/**/*.bed
