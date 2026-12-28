@@ -15,7 +15,7 @@ High-performance pure-Rust implementation of [LanceOtron](https://github.com/LHe
 
 ## Key Optimizations vs. Upstream Python/TensorFlow (`lanceotron` v1.2.7)
 
-1. **Zero-copy parallel UCSC BigWig v4 reader** (`src/bigwig.rs`): memory-maps the BigWig, decompresses R-tree blocks in parallel across cores with `zlib-ng`, and decodes each chromosome once in `f32` (`0.94 s` across all 24 human chromosomes).
+1. **Zero-copy parallel UCSC BigWig v4 reader** (`src/bigwig.rs`): memory-maps the BigWig, decompresses R-tree blocks in parallel across cores with pure-Rust SIMD `zlib-rs`, and decodes each chromosome once in `f32` (`0.94 s` across all 24 human chromosomes).
 2. **$O(N)$ streaming prefix-sum smoothing + $O(1)$ multi-scale wide features** (`src/peaks.rs`): builds a single `f64` prefix sum per chromosome to evaluate the 400 bp candidate-finding window with zero extra array allocation and computes all 10 wide background windows (`20 kb..200 kb`) in $O(1)$ per peak instead of scanning `1.1M` elements per peak.
 3. **Apple Metal GPU (`MPSGraphExecutable`) + CPU/AMX & Portable Backends** (`src/metal_cnn.m`, `src/metal.rs`, `src/model.rs`, `src/blas.rs`):
    - All 8 `BatchNormalization` layers are algebraically folded into the preceding `Conv1D`/`Dense` weights in the embedded `1.59 MB` `LWT1` weight file (`weights/lanceotron_v5_03.lwt`).
