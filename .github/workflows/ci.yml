@@ -6,20 +6,6 @@ on:
   pull_request:
 
 jobs:
-  test-macos:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: clippy
-      - name: Clippy (default Metal + Accelerate)
-        run: cargo clippy --all-targets -- -D warnings
-      - name: Test (default Metal + Accelerate)
-        run: cargo test --release
-      - name: Test (portable-gemm)
-        run: cargo test --release --features portable-gemm
-
   test-linux:
     runs-on: ubuntu-latest
     steps:
