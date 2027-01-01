@@ -1,5 +1,9 @@
 # lanceotron-rs
 
+[![CI](https://github.com/rustgenomics/lanceotron-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/rustgenomics/lanceotron-rs/actions/workflows/ci.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25722246.svg)](https://doi.org/10.5281/zenodo.25722246)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+
 High-performance pure-Rust implementation of [LanceOtron](https://github.com/LHentges/lanceotron) chromatin peak calling (`callPeaks`, `callPeaksInput`, `scoreBed`) using the exact pretrained `v5_03` Wide & Deep 1D CNN weights and scalers embedded in a single standalone binary.
 
 ## Benchmarks (`SRR34501058.bw` — 24 human chromosomes, 164,301 candidate peaks, Apple M4 Max)
